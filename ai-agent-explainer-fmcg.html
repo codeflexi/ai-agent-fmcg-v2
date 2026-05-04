@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent คืออะไร? — สำหรับธุรกิจ FMCG & Beverage</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { font-family: 'Prompt', sans-serif; }
+  :root {
+    --brand-deep: #0f172a;
+    --brand-navy: #1e3a5f;
+    --brand-blue: #1a3a6e;
+    --brand-accent: #f97316;
+    --brand-gold: #f59e0b;
+    --brand-teal: #0ea5e9;
+    --brand-green: #10b981;
+    --brand-surface: #f8faff;
+    --brand-card: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--brand-surface);
+    color: #1e2a45;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero-bg {
+    background: linear-gradient(145deg, #f7f9fc 0%, #eef3fc 50%, #e8f0fd 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg::before { content:""; display:none; }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(14,165,233,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(14,165,233,.06) 1px, transparent 1px); background-size:56px 56px; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+
+  /* CARDS */
+  .card-shadow {
+    box-shadow: 0 4px 24px rgba(10,15,30,0.08), 0 1px 4px rgba(10,15,30,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-shadow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(10,15,30,0.13), 0 2px 8px rgba(10,15,30,0.08);
+  }
+
+  /* FLOW ARROWS */
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 1.5rem;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-header-genai { background: linear-gradient(135deg, #475569, #64748b); }
+  .compare-header-agent { background: linear-gradient(135deg, #1a3a6e, #0ea5e9); }
+
+  /* STEP CIRCLES */
+  .step-circle {
+    width: 48px; height: 48px; min-width: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-orange {
+    border-left: 4px solid var(--brand-accent);
+    background: linear-gradient(135deg, #fff7ed, #fff);
+  }
+  .highlight-blue {
+    border-left: 4px solid var(--brand-teal);
+    background: linear-gradient(135deg, #f0f9ff, #fff);
+  }
+  .highlight-green {
+    border-left: 4px solid var(--brand-green);
+    background: linear-gradient(135deg, #f0fdf4, #fff);
+  }
+  .highlight-navy {
+    border-left: 4px solid #1a3a6e;
+    background: linear-gradient(135deg, #eff6ff, #fff);
+  }
+
+  /* TAG BADGES */
+  .badge-orange { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+  .badge-blue   { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .badge-green  { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .badge-gray   { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+
+  /* FLOW CONNECTOR LINE */
+  .connector-line {
+    width: 2px;
+    background: linear-gradient(to bottom, #0ea5e9, #f97316);
+    margin: 0 auto;
+  }
+
+  /* NAV DOTS */
+  .nav-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .nav-dot.active { background: #f97316; transform: scale(1.3); }
+
+  /* AGENT BRAIN VISUAL */
+  .agent-brain {
+    background: linear-gradient(135deg, #0d1b3e, #1a3a6e);
+    border: 2px solid rgba(14,165,233,0.4);
+    position: relative;
+  }
+  .agent-brain::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(14,165,233,0.3), rgba(249,115,22,0.15));
+    z-index: -1;
+  }
+
+  /* PULSE */
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  .pulse-dot::before {
+    content: '';
+    position: absolute;
+    inset: -4px; border-radius: 50%;
+    background: #10b981;
+    animation: pulse-ring 1.5s ease-out infinite;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* LOOP DIAGRAM */
+  .loop-item {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(10,15,30,0.08);
+    border: 1px solid #e2e8f0;
+    flex: 1;
+  }
+
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid rgba(226,232,240,0.8);
+  }
+
+  /* FMCG USE CASE CARDS */
+  .usecase-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: all 0.25s ease;
+  }
+  .usecase-card:hover {
+    border-color: #0ea5e9;
+    box-shadow: 0 8px 32px rgba(14,165,233,0.15);
+    transform: translateY(-3px);
+  }
+  .usecase-card .card-top {
+    padding: 20px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .usecase-card .card-body {
+    padding: 20px;
+  }
+
+  /* why section */
+  .why-card {
+    background: linear-gradient(140deg, #1e3a5f 0%, #1e5fa8 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.15);
+  }
+
+  /* FOOTER */
+  .footer-bg {
+    background: linear-gradient(150deg, #1e3a5f, #1e5fa8);
+  }
+
+  /* Numbered list custom */
+  .custom-ol { counter-reset: item; list-style: none; }
+  .custom-ol li { counter-increment: item; display: flex; gap: 12px; margin-bottom: 12px; }
+  .custom-ol li::before {
+    content: counter(item);
+    min-width: 28px; height: 28px;
+    background: linear-gradient(135deg, #f97316, #f59e0b);
+    color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.8rem; flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .hide-mobile { display: none !important; }
+    .hero-title { font-size: 2rem !important; }
+  }
+
+  /* ── LIGHT THEME OVERRIDES ───────────────────────────── */
+  body { background: #f8fafc; }
+
+  /* Hero: light gradient with subtle pattern */
+  .hero, .hero-bg {
+    background: linear-gradient(145deg, #f8fafc 0%, #edf2fb 55%, #e8eef9 100%) !important;
+    position: relative; overflow: hidden;
+  }
+  .hero::after, .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(242,100,25,.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 20%, rgba(13,159,190,.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Sticky Nav: crisp white */
+  .snav, .sticky-nav, .nav {
+    background: rgba(255,255,255,.96) !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  /* Architecture section: light slate */
+  .arch-section {
+    background: linear-gradient(160deg, #f0f4f9 0%, #f8fafc 55%, #eef2f9 100%) !important;
+  }
+
+  /* Why-dark cards: keep deep navy — fine as accent panels */
+  .why-dark, .why-card {
+    background: linear-gradient(140deg, #1e3a5f, #1c54a0) !important;
+  }
+
+  /* Scenario boxes in v3 */
+  .scenario { border-color: #c5d4f8 !important; background: linear-gradient(135deg,#f5f8ff,#fff) !important; }
+
+  /* Footer stays branded dark */
+  .footer, .ft, .footer-bg { 
+    background: linear-gradient(150deg, #1e3a5f, #1c54a0) !important; 
+  }
+
+  /* Metric cards */
+  .metric-before { background: linear-gradient(135deg,#fff5f5,#fff) !important; }
+  .metric-after  { background: linear-gradient(135deg,#f0fdf8,#fff) !important; }
+
+  /* Chat bubbles in v3 */
+  .chat-user { background: linear-gradient(135deg,#1e3a5f,#1c54a0) !important; }
+  .chat-agent { background: #fff; border-color: #e2e8f0 !important; color: #1e293b !important; }
+  .chat-action { background: linear-gradient(135deg,#f5f8ff,#f0fdf8) !important; border-color: #9de8d4 !important; }
+
+  /* Ensure proper contrast for all main text */
+  .section-title, h2, h3 { color: #0f172a !important; }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     STICKY NAV
+============================================================ -->
+<nav class="sticky-nav">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg,#f97316,#f59e0b);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <span class="font-bold text-sm" style="color:#1a3a6e;">AI Agent</span>
+      <span class="text-xs font-medium text-slate-400 hide-mobile">— คู่มืออธิบายสำหรับ FMCG & Beverage</span>
+    </div>
+    <div class="flex items-center gap-1 text-xs font-medium text-slate-500">
+      <a href="#section-what" class="px-3 py-1.5 rounded-full hover:bg-slate-100 transition hide-mobile">คืออะไร</a>
+      <a href="#section-compare" class="px-3 py-1.5 rounded-full hover:bg-slate-100 transition hide-mobile">เทียบกัน</a>
+      <a href="#section-how" class="px-3 py-1.5 rounded-full hover:bg-slate-100 transition hide-mobile">ทำงานอย่างไร</a>
+      <a href="#section-fmcg" class="px-3 py-1.5 rounded-full hover:bg-slate-100 transition hide-mobile">Use Cases</a>
+      <a href="#section-why" class="px-3 py-1.5 rounded-full hover:bg-slate-100 transition">ทำไมต้องมี</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero-bg min-h-screen flex flex-col justify-center py-20 px-4">
+  <div class="hero-grid"></div>
+  <div class="max-w-5xl mx-auto relative z-10 text-center">
+
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 text-xs font-semibold tracking-widest" style="background:#fff3ea;color:#c2440a;border:1px solid #fcd5b0;">
+      <span class="relative inline-block w-2 h-2 rounded-full bg-orange-400 pulse-dot"></span>
+      ENTERPRISE AI INTELLIGENCE — FMCG & BEVERAGE
+    </div>
+
+    <h1 class="hero-title font-black leading-tight mb-6" style="color:#0f172a;" style="font-size:3.2rem;letter-spacing:-0.02em;">
+      จาก AI ที่ <span style="color:#f97316;">ตอบคำถาม</span><br>
+      สู่ AI ที่ <span style="color:#0ea5e9;">ลงมือทำงาน</span>
+    </h1>
+
+    <p class="text-lg font-light mb-10 max-w-2xl mx-auto" style="color:rgba(255,255,255,0.7);line-height:1.8;">
+      เข้าใจความแตกต่างระหว่าง Generative AI กับ AI Agent<br>
+      และทำไมธุรกิจ FMCG / Beverage ถึงต้องการระบบ Agentic AI
+    </p>
+
+    <!-- 3 KEY NUMBERS -->
+    <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-12">
+      <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+        <div class="text-3xl font-black" style="color:#f97316;">1 คน</div>
+        <div class="text-xs mt-1" style="color:rgba(255,255,255,0.6);">Agent 1 ตัวทำงานแทน<br>ทีม 1 คน 24/7</div>
+      </div>
+      <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+        <div class="text-3xl font-black" style="color:#0ea5e9;">10x</div>
+        <div class="text-xs mt-1" style="color:rgba(255,255,255,0.6);">ความเร็วในการ<br>ตัดสินใจและดำเนินการ</div>
+      </div>
+      <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+        <div class="text-3xl font-black" style="color:#10b981;">Auto</div>
+        <div class="text-xs mt-1" style="color:rgba(255,255,255,0.6);">ทำงานข้ามระบบ<br>โดยไม่ต้องสั่งทุกขั้น</div>
+      </div>
+    </div>
+
+    <a href="#section-what" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-white text-sm transition-all" style="background:linear-gradient(135deg,#f97316,#f59e0b);box-shadow:0 8px 32px rgba(249,115,22,0.4);">
+      เริ่มต้นทำความเข้าใจ
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 1: คืออะไร (Plain Analogy)
+============================================================ -->
+<section id="section-what" class="py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-2">ส่วนที่ 1 — เริ่มต้นง่ายๆ</div>
+      <h2 class="text-3xl font-black" style="color:#0f172a;">เข้าใจผ่านอุปมาที่ใกล้ตัว</h2>
+      <p class="text-slate-500 mt-2 text-sm max-w-xl mx-auto">ก่อนดูเทคโนโลยี มาทำความเข้าใจผ่านสถานการณ์ที่คุ้นเคย</p>
+    </div>
+
+    <!-- ANALOGY CARD -->
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+
+      <!-- GenAI Analogy -->
+      <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+        <div class="px-6 pt-6 pb-4" style="background:linear-gradient(135deg,#f8fafc,#f1f5f9);">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:#e2e8f0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 10h8M8 14h5" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div>
+              <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Generative AI เช่น ChatGPT, Claude</div>
+              <div class="font-bold text-slate-700">เหมือน "ที่ปรึกษาอัจฉริยะ"</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-6">
+          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            คุณโทรหาที่ปรึกษา เขา<strong>ตอบคำถาม</strong>ให้ครบถ้วน วิเคราะห์ให้ละเอียด แนะนำแผนให้ดีมาก — แต่เขาไม่ได้ลงมือทำอะไรให้คุณ<br><br>
+            คุณต้องนำ<strong>คำแนะนำ</strong>กลับไปดำเนินการเอง แจ้งทีม โทรซัพพลายเออร์ อัปเดตระบบเอง
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge-gray text-xs px-3 py-1 rounded-full font-medium">ตอบคำถาม ✓</span>
+            <span class="badge-gray text-xs px-3 py-1 rounded-full font-medium">วิเคราะห์ ✓</span>
+            <span class="badge-gray text-xs px-3 py-1 rounded-full font-medium">ลงมือทำ ✗</span>
+            <span class="badge-gray text-xs px-3 py-1 rounded-full font-medium">จำข้ามวัน ✗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Analogy -->
+      <div class="bg-white rounded-2xl overflow-hidden card-shadow" style="border:2px solid #0ea5e9;">
+        <div class="px-6 pt-6 pb-4" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:#ddf3f9;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="8" width="14" height="11" rx="3" stroke="#0a6d84" stroke-width="1.6" fill="none"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="#0a6d84" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9.5" cy="14" r="1.5" stroke="#0a6d84" stroke-width="1.6" fill="#0a6d84"/><circle cx="14.5" cy="14" r="1.5" stroke="#0a6d84" stroke-width="1.6" fill="#0a6d84"/><path d="M10.5 17.5h3" stroke="#0a6d84" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2 13.5h3M19 13.5h3" stroke="#0a6d84" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div>
+              <div class="text-xs font-bold text-sky-500 uppercase tracking-wider">AI Agent / Agentic AI</div>
+              <div class="font-bold text-slate-700">เหมือน "ผู้ช่วยบริหารที่ลงมือทำ"</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-6">
+          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            คุณบอกว่า <em>"สต็อกของสาขาเชียงใหม่ใกล้หมดแล้ว"</em> — ผู้ช่วยคนนี้ไม่แค่บอกว่าควรทำอะไร แต่<strong>ดำเนินการ</strong>เลย: เช็คระบบ ERP, สร้าง PO, ส่งอีเมลซัพพลายเออร์, อัปเดต Dashboard และรายงานผลให้คุณ
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge-blue text-xs px-3 py-1 rounded-full font-medium">ตอบคำถาม ✓</span>
+            <span class="badge-blue text-xs px-3 py-1 rounded-full font-medium">วางแผน ✓</span>
+            <span class="badge-blue text-xs px-3 py-1 rounded-full font-medium">ลงมือทำ ✓</span>
+            <span class="badge-green text-xs px-3 py-1 rounded-full font-medium">จำและต่อเนื่อง ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY INSIGHT -->
+    <div class="highlight-orange rounded-2xl p-6">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#fdf0d8;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a6 6 0 0 1 6 6c0 2.3-1.3 4.3-3.2 5.4V16h-5.6v-2.6C7.3 12.3 6 10.3 6 8a6 6 0 0 1 6-6z" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(251,191,36,.12)"/><path d="M9.5 20h5M10 16v4M14 16v4" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <div>
+          <div class="font-bold text-slate-800 mb-1">ข้อแตกต่างหลัก</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Generative AI เป็น <strong>"ผู้รู้"</strong> — ให้คำปรึกษา, ตอบคำถาม, สร้างเนื้อหา<br>
+            AI Agent เป็น <strong>"ผู้กระทำ"</strong> — รับเป้าหมาย, วางแผน, ใช้เครื่องมือ, ดำเนินการ, และรายงานผลลัพธ์จริง
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2: COMPARISON TABLE
+============================================================ -->
+<section id="section-compare" class="py-20 px-4" style="background:#f1f5f9;">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-2">ส่วนที่ 2 — เปรียบเทียบ</div>
+      <h2 class="text-3xl font-black" style="color:#0f172a;">Generative AI vs AI Agent</h2>
+      <p class="text-slate-500 mt-2 text-sm">เทียบแบบเจาะลึกในมิติที่สำคัญสำหรับธุรกิจ</p>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+      <table class="w-full text-sm">
+        <thead>
+          <tr>
+            <th class="p-4 text-left font-bold text-slate-500 text-xs uppercase tracking-wider w-1/4">มิติ</th>
+            <th class="p-4 text-center compare-header-genai text-white font-bold">
+              <div class="text-xs font-semibold opacity-75 mb-1">Generative AI</div>
+              <div class="text-sm">ChatGPT / Claude / Gemini</div>
+            </th>
+            <th class="p-4 text-center compare-header-agent text-white font-bold">
+              <div class="text-xs font-semibold opacity-75 mb-1">Agentic AI</div>
+              <div class="text-sm">AI Agent Systems</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Row 1 -->
+          <tr class="border-t border-slate-100">
+            <td class="p-4 font-semibold text-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex flex-shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="5" stroke="#475569" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="1.5" stroke="#475569" stroke-width="1.6" fill="#475569"/></svg></span> รูปแบบการใช้งาน
+              </div>
+            </td>
+            <td class="p-4 text-center text-slate-600">
+              คุณถาม → AI ตอบ<br><span class="text-xs text-slate-400">(Question → Answer)</span>
+            </td>
+            <td class="p-4 text-center" style="color:#1a3a6e;font-weight:600;">
+              คุณตั้งเป้าหมาย → Agent ดำเนินการ<br><span class="text-xs text-slate-400">(Goal → Action → Result)</span>
+            </td>
+          </tr>
+          <!-- Row 2 -->
+          <tr class="border-t border-slate-100 bg-slate-50">
+            <td class="p-4 font-semibold text-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex flex-shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 2C7 2 5 4 5 6.5c0 1.2.5 2.3 1.3 3.1C5.5 10.3 5 11.3 5 12.5 5 15 7 17 9.5 17h5c2.5 0 4.5-2 4.5-4.5 0-1.2-.5-2.2-1.3-2.9C18.5 8.8 19 7.7 19 6.5 19 4 17 2 14.5 2h-5z" stroke="#1a40b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(26,64,176,.08)"/><path d="M9 10h6M9 13h4" stroke="#1a40b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span> ความจำ
+              </div>
+            </td>
+            <td class="p-4 text-center text-slate-600">
+              จำได้เฉพาะในการสนทนานั้น<br><span class="text-xs text-red-400">ไม่จำข้ามวัน / ข้าม session</span>
+            </td>
+            <td class="p-4 text-center" style="color:#1a3a6e;font-weight:600;">
+              มี Memory — จำบริบท, ประวัติ, สถานะ<br><span class="text-xs text-green-500">ทำงานต่อเนื่องได้ข้ามเวลา</span>
+            </td>
+          </tr>
+          <!-- Row 3 -->
+          <tr class="border-t border-slate-100">
+            <td class="p-4 font-semibold text-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex flex-shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="#0b7353" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(15,158,116,.08)"/></svg></span> การใช้เครื่องมือ
+              </div>
+            </td>
+            <td class="p-4 text-center text-slate-600">
+              ไม่มี / มีจำกัดมาก<br><span class="text-xs text-slate-400">ส่วนใหญ่แค่สร้างข้อความ</span>
+            </td>
+            <td class="p-4 text-center" style="color:#1a3a6e;font-weight:600;">
+              เรียก API, อ่านเขียน DB, ส่ง email<br><span class="text-xs text-slate-400">เชื่อมกับระบบภายนอกได้จริง</span>
+            </td>
+          </tr>
+          <!-- Row 4 -->
+          <tr class="border-t border-slate-100 bg-slate-50">
+            <td class="p-4 font-semibold text-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex flex-shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span> ขั้นตอนการทำงาน
+              </div>
+            </td>
+            <td class="p-4 text-center text-slate-600">
+              1 รอบ (1 Shot)<br><span class="text-xs text-slate-400">ถาม → ตอบ → จบ</span>
+            </td>
+            <td class="p-4 text-center" style="color:#1a3a6e;font-weight:600;">
+              หลายรอบ (Multi-Step Loop)<br><span class="text-xs text-slate-400">คิด → ทำ → ตรวจ → ปรับ → ต่อ</span>
+            </td>
+          </tr>
+          <!-- Row 5 -->
+          <tr class="border-t border-slate-100">
+            <td class="p-4 font-semibold text-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex flex-shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12a8 8 0 1 1 8 8" stroke="#5b21b6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 16v-4h4" stroke="#5b21b6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span> ระดับ Autonomy
+              </div>
+            </td>
+            <td class="p-4 text-center text-slate-600">
+              ต้องมีคนสั่งทุกขั้น<br><span class="text-xs text-slate-400">Reactive เท่านั้น</span>
+            </td>
+            <td class="p-4 text-center" style="color:#1a3a6e;font-weight:600;">
+              ทำงานเองได้ในขอบเขตที่กำหนด<br><span class="text-xs text-slate-400">Proactive + Reactive</span>
+            </td>
+          </tr>
+          <!-- Row 6 -->
+          <tr class="border-t border-slate-100 bg-slate-50">
+            <td class="p-4 font-semibold text-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex flex-shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#0b7353" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(15,158,116,.08)"/><path d="M9 22V12h6v10" stroke="#0b7353" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span> ตัวอย่าง FMCG
+              </div>
+            </td>
+            <td class="p-4 text-center text-slate-600 text-xs leading-relaxed">
+              "สรุปรายงาน OOS ให้หน่อย" → ได้ข้อความสรุป<br>คุณต้องเอาไปทำต่อเอง
+            </td>
+            <td class="p-4 text-center text-xs leading-relaxed font-semibold" style="color:#1a3a6e;">
+              ตรวจสต็อก → สร้าง PO → ส่งเมลซัพพลายเออร์<br>→ อัปเดต Dashboard → แจ้ง Sales Team
+            </td>
+          </tr>
+          <!-- Row 7 -->
+          <tr class="border-t border-slate-100">
+            <td class="p-4 font-semibold text-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex flex-shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="7" r="4" stroke="#475569" stroke-width="1.6" fill="rgba(71,85,105,.08)"/></svg></span> Human Oversight
+              </div>
+            </td>
+            <td class="p-4 text-center text-slate-600">
+              คนตัดสินใจทุกขั้น
+            </td>
+            <td class="p-4 text-center" style="color:#1a3a6e;font-weight:600;">
+              Agent ทำงานเอง + มีจุด Approve<br><span class="text-xs text-slate-400">Human-in-the-Loop เมื่อจำเป็น</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3: HOW AI AGENT WORKS (THE LOOP)
+============================================================ -->
+<section id="section-how" class="py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-2">ส่วนที่ 3 — กลไกภายใน</div>
+      <h2 class="text-3xl font-black" style="color:#0f172a;">AI Agent ทำงานอย่างไร?</h2>
+      <p class="text-slate-500 mt-2 text-sm max-w-xl mx-auto">Agentic AI ไม่ได้แค่ตอบ — มันวนซ้ำ "Think → Act → Observe → Reflect" จนบรรลุเป้าหมาย</p>
+    </div>
+
+    <!-- THE AGENTIC LOOP -->
+    <div class="bg-white rounded-2xl p-8 card-shadow mb-10">
+      <div class="text-center mb-8">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold text-white" style="background:#1a3a6e;">The Agentic Loop — วงจรการทำงาน</span>
+      </div>
+
+      <!-- LOOP VISUAL -->
+      <div class="relative">
+        <!-- Center Brain -->
+        <div class="flex justify-center mb-6">
+          <div class="agent-brain rounded-2xl px-6 py-4 text-center" style="min-width:160px;">
+            <div class="flex justify-center mb-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="8" width="14" height="11" rx="3" stroke="#0a6d84" stroke-width="1.6" fill="rgba(13,159,190,.1)"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="#0a6d84" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="14" r="1.4" fill="#0a6d84"/><circle cx="14.5" cy="14" r="1.4" fill="#0a6d84"/><path d="M10.5 17.5h3" stroke="#0a6d84" stroke-width="1.5" stroke-linecap="round"/><path d="M2 13.5h3M19 13.5h3" stroke="#0a6d84" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div class="text-white font-bold text-sm">AI Agent</div>
+            <div class="text-xs mt-1" style="color:rgba(255,255,255,0.6);">LLM + Memory + Planner</div>
+          </div>
+        </div>
+
+        <!-- 4 STEPS IN A ROW -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+          <div class="text-center">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:linear-gradient(135deg,#fef3c7,#fde68a);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a6 6 0 0 1 6 6c0 2.3-1.3 4.3-3.2 5.4V16h-5.6v-2.6C7.3 12.3 6 10.3 6 8a6 6 0 0 1 6-6z" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(251,191,36,.12)"/><path d="M9.5 20h5M10 16v4M14 16v4" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="font-bold text-slate-800 mb-1">1. THINK</div>
+            <div class="text-xs text-slate-500 leading-relaxed">รับเป้าหมาย, วิเคราะห์บริบท, วางแผนว่าจะทำอะไรก่อน-หลัง</div>
+          </div>
+
+          <div class="text-center">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-xl mx-auto mb-3" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);"></div>
+            <div class="font-bold text-slate-800 mb-1">2. ACT</div>
+            <div class="text-xs text-slate-500 leading-relaxed">เรียก Tool, API, ดึงข้อมูล, ส่งข้อความ, อัปเดตระบบ</div>
+          </div>
+
+          <div class="text-center">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="12" rx="10" ry="6" stroke="#0b7353" stroke-width="1.6" fill="rgba(15,158,116,.06)"/><circle cx="12" cy="12" r="3.5" stroke="#0b7353" stroke-width="1.6" fill="rgba(15,158,116,.2)"/><circle cx="12" cy="12" r="1.2" stroke="none" stroke-width="1.6" fill="#0b7353"/></svg></div>
+            <div class="font-bold text-slate-800 mb-1">3. OBSERVE</div>
+            <div class="text-xs text-slate-500 leading-relaxed">รับผลลัพธ์จาก Tool, ตรวจสอบว่าถูกต้อง, บันทึกใน Memory</div>
+          </div>
+
+          <div class="text-center">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12a8 8 0 1 1 8 8" stroke="#9d174d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 16v-4h4" stroke="#9d174d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="font-bold text-slate-800 mb-1">4. REFLECT</div>
+            <div class="text-xs text-slate-500 leading-relaxed">บรรลุเป้าหมายแล้วหรือไม่? ถ้ายัง → กลับไปวนซ้ำใหม่</div>
+          </div>
+
+        </div>
+
+        <!-- LOOP ARROW -->
+        <div class="mt-6 text-center">
+          <div class="inline-flex items-center gap-2 text-xs text-slate-400 font-medium">
+            <span>→ วนซ้ำจนบรรลุเป้าหมาย หรือถึงจุดที่ต้องให้คนอนุมัติ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPONENTS OF AN AGENT -->
+    <div class="mb-10">
+      <h3 class="font-bold text-slate-800 mb-5 text-lg">องค์ประกอบหลักของ AI Agent</h3>
+      <div class="grid md:grid-cols-3 gap-4">
+
+        <div class="bg-white rounded-xl p-5 card-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fef3c7;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 2C7 2 5 4 5 6.5c0 1.2.5 2.3 1.3 3.1C5.5 10.3 5 11.3 5 12.5 5 15 7 17 9.5 17h5c2.5 0 4.5-2 4.5-4.5 0-1.2-.5-2.2-1.3-2.9C18.5 8.8 19 7.7 19 6.5 19 4 17 2 14.5 2h-5z" stroke="#1a40b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(26,64,176,.08)"/><path d="M9 10h6M9 13h4" stroke="#1a40b0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="font-bold text-slate-800 text-sm">LLM Brain</div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">หัวใจหลัก — วิเคราะห์, เหตุผล, วางแผน คิดได้เหมือนคน แต่เร็วกว่าและไม่เหนื่อย</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 card-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#dbeafe;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="7" rx="8" ry="3" stroke="#1a40b0" stroke-width="1.6" fill="rgba(26,64,176,.08)"/><path d="M4 7v5c0 1.66 3.58 3 8 3s8-1.34 8-3V7" stroke="#1a40b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 12v5c0 1.66 3.58 3 8 3s8-1.34 8-3v-5" stroke="#1a40b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="font-bold text-slate-800 text-sm">Memory</div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">จำบริบท, ประวัติการทำงาน, ข้อมูลลูกค้า, state ปัจจุบัน — ทำให้ต่อเนื่องได้</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 card-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#dcfce7;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="#0b7353" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(15,158,116,.08)"/></svg></div>
+            <div class="font-bold text-slate-800 text-sm">Tools & APIs</div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">มือของ Agent — เรียก ERP, ส่ง LINE/Email, ดึง Database, เขียน report อัตโนมัติ</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 card-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fce7f3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="2" width="8" height="4" rx="1" stroke="#b34800" stroke-width="1.6" fill="none"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" stroke="#b34800" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(251,191,36,.08)"/><path d="M9 12h6M9 16h4" stroke="#b34800" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="font-bold text-slate-800 text-sm">Planner</div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">แบ่งงานใหญ่เป็นขั้นตอนย่อย เรียงลำดับความสำคัญ จัดสรรว่าจะทำอะไรก่อน</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 card-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#ede9fe;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#5b21b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9" cy="7" r="4" stroke="#5b21b6" stroke-width="1.6" fill="rgba(91,33,182,.08)"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.74" stroke="#5b21b6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="font-bold text-slate-800 text-sm">Multi-Agent</div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">Agent ส่งงานต่อกันได้ — Agent A วิเคราะห์, Agent B สร้าง PO, Agent C ส่งแจ้งเตือน</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 card-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#fff7ed;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l7 3v6c0 4.8-3 9-7 10C8 20 5 15.8 5 11V5l7-3z" stroke="#9f1239" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(159,18,57,.08)"/><path d="M9 12l2 2 4-4" stroke="#9f1239" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="font-bold text-slate-800 text-sm">Human-in-the-Loop</div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">มีจุด checkpoint — Agent หยุดรอ approve เมื่อถึงขั้นตอนที่ต้องให้คนตัดสินใจ</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FLOW DIAGRAM: GenAI vs Agent -->
+    <div class="bg-white rounded-2xl p-8 card-shadow">
+      <h3 class="font-bold text-slate-800 mb-6 text-lg text-center">Flow เปรียบเทียบ: สถานการณ์ FMCG จริง</h3>
+      <p class="text-xs text-center text-slate-400 mb-8">สถานการณ์: สต็อกสินค้า SKU-A ที่สาขาเชียงใหม่ใกล้หมด (เหลือ 3 วัน)</p>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- GenAI Flow -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-3 h-3 rounded-full bg-slate-400"></div>
+            <span class="font-bold text-slate-600 text-sm">Generative AI Flow</span>
+          </div>
+          <ol class="custom-ol">
+            <li>
+              <div>
+                <div class="font-semibold text-slate-700 text-sm">คุณถาม</div>
+                <div class="text-xs text-slate-500">"สต็อก SKU-A เชียงใหม่เหลือน้อย ควรทำอะไร?"</div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="font-semibold text-slate-700 text-sm">AI ตอบ (ข้อความ)</div>
+                <div class="text-xs text-slate-500">"ควรสั่งซื้อเพิ่ม 500 หน่วย ติดต่อซัพพลายเออร์ A ภายใน 2 วัน..."</div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="font-semibold text-orange-600 text-sm">คุณต้องทำเอง</div>
+                <div class="text-xs text-slate-500">เปิด ERP สร้าง PO, โทรซัพพลายเออร์, แจ้ง Sales, อัปเดต Sheet ฯลฯ</div>
+              </div>
+            </li>
+          </ol>
+          <div class="mt-4 p-3 rounded-xl text-xs font-medium text-center" style="background:#fef2f2;color:#dc2626;border:1px solid #fecaca;">
+            คนยังเป็น bottleneck ของทุกขั้นตอน
+          </div>
+        </div>
+
+        <!-- Agent Flow -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-3 h-3 rounded-full bg-sky-500"></div>
+            <span class="font-bold text-sky-700 text-sm">AI Agent Flow</span>
+          </div>
+          <ol class="custom-ol">
+            <li>
+              <div>
+                <div class="font-semibold text-slate-700 text-sm">คุณบอก Goal</div>
+                <div class="text-xs text-slate-500">"จัดการสต็อก SKU-A เชียงใหม่ให้ไม่ขาด" (ครั้งเดียว)</div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="font-semibold text-slate-700 text-sm">Agent ตรวจสต็อก (Tool)</div>
+                <div class="text-xs text-slate-500">ดึงข้อมูล ERP → เหลือ 150 หน่วย = 3 วัน → Trigger alert</div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="font-semibold text-slate-700 text-sm">Agent สร้าง PO (Tool)</div>
+                <div class="text-xs text-slate-500">คำนวณ Safety Stock → สร้าง PO 500 หน่วยใน ERP</div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="font-semibold text-slate-700 text-sm">Agent ส่ง Email/LINE</div>
+                <div class="text-xs text-slate-500">แจ้งซัพพลายเออร์, แจ้ง Logistics, แจ้ง Sales Team</div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="font-semibold text-green-600 text-sm">Report ให้คุณ</div>
+                <div class="text-xs text-slate-500">สรุปว่าทำอะไรไปแล้ว, ETA ของสินค้า, สถานะ PO</div>
+              </div>
+            </li>
+          </ol>
+          <div class="mt-4 p-3 rounded-xl text-xs font-medium text-center" style="background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;">
+            คุณรับรายงาน — Agent จัดการทุกขั้นตอน
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4: FMCG / BEVERAGE USE CASES
+============================================================ -->
+<section id="section-fmcg" class="py-20 px-4" style="background:#f1f5f9;">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-2">ส่วนที่ 4 — Use Cases จริง</div>
+      <h2 class="text-3xl font-black" style="color:#0f172a;">AI Agent ในธุรกิจ FMCG & Beverage</h2>
+      <p class="text-slate-500 mt-2 text-sm max-w-xl mx-auto">ตัวอย่าง Use Cases ที่ Deploy ได้จริง — ทั้งประหยัดเวลาและเพิ่ม Margin</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- UC1: Inventory & Replenishment -->
+      <div class="usecase-card">
+        <div class="card-top">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 6l10-4 10 4v12L12 22 2 18z" stroke="#0a6d84" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(13,159,190,.08)"/><path d="M12 6v16M2 6l10 6 10-6" stroke="#0a6d84" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div>
+              <span class="badge-blue text-xs px-2 py-0.5 rounded-full font-semibold">Supply Chain</span>
+              <div class="font-bold text-slate-800 mt-1">Inventory Replenishment Agent</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">ตรวจสต็อกทุก SKU ทุก DC อัตโนมัติ — คำนวณ Reorder Point, สร้าง PO, ส่งอีเมลซัพพลายเออร์ และอัปเดต ERP โดยไม่ต้องให้คนสั่งทุกครั้ง</p>
+        </div>
+        <div class="card-body">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tools ที่ Agent ใช้</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">ERP API</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Email Tool</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Demand Forecast Model</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Approval Workflow</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs text-green-600 font-semibold">ผลลัพธ์: ลด OOS 30–50%, ลดเวลา Planner 60%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC2: Promotion Optimization -->
+      <div class="usecase-card">
+        <div class="card-top">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12l-4 0-3 9L9 3 6 12H2" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div>
+              <span class="badge-orange text-xs px-2 py-0.5 rounded-full font-semibold">Marketing</span>
+              <div class="font-bold text-slate-800 mt-1">Trade Promotion Optimizer Agent</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">วิเคราะห์ผล Promotion ที่ผ่านมา + ข้อมูล Sell-out → เสนอแผน Promotion ที่ให้ ROI สูงสุด → สร้าง Brief ส่ง Agency และ Key Account อัตโนมัติ</p>
+        </div>
+        <div class="card-body">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tools ที่ Agent ใช้</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">BI Dashboard API</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Sales DB</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Document Generator</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Email/LINE Tool</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs text-green-600 font-semibold">ผลลัพธ์: Promo ROI เพิ่ม 15–25%, ลดเวลาวางแผน 70%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC3: Quality & Complaint -->
+      <div class="usecase-card">
+        <div class="card-top">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="14" width="12" height="7" rx="1" stroke="#0b7353" stroke-width="1.6" fill="rgba(15,158,116,.08)"/><path d="M10 14V8M14 14V8M10 8a2 2 0 0 1 4 0" stroke="#0b7353" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="5" r="2.5" stroke="#0b7353" stroke-width="1.6" fill="rgba(15,158,116,.15)"/><path d="M9 21h6" stroke="#0b7353" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div>
+              <span class="badge-green text-xs px-2 py-0.5 rounded-full font-semibold">Quality</span>
+              <div class="font-bold text-slate-800 mt-1">Quality Complaint Response Agent</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">รับ Complaint เข้า → จำแนกประเภท (Severity/Category) → ดึงข้อมูล Batch → ตรวจสอบ QC record → สร้าง CAPA Draft → ส่งให้ QA Manager อนุมัติ</p>
+        </div>
+        <div class="card-body">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tools ที่ Agent ใช้</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Ticket System</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">QC Database</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">CAPA Template</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Approval Flow</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs text-green-600 font-semibold">ผลลัพธ์: ลดเวลา Response 80%, ไม่มี Case ตกหล่น</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC4: Route & Delivery -->
+      <div class="usecase-card">
+        <div class="card-top">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#fef3c7,#fde68a);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="3" width="15" height="13" rx="2" stroke="#1a40b0" stroke-width="1.6" fill="rgba(26,64,176,.08)"/><path d="M16 8h6l3 5v3h-9V8z" stroke="#1a40b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(26,64,176,.06)"/><circle cx="5.5" cy="18.5" r="2.5" stroke="#1a40b0" stroke-width="1.6" fill="rgba(26,64,176,.15)"/><circle cx="18.5" cy="18.5" r="2.5" stroke="#1a40b0" stroke-width="1.6" fill="rgba(26,64,176,.15)"/></svg></div>
+            <div>
+              <span class="badge-orange text-xs px-2 py-0.5 rounded-full font-semibold">Logistics</span>
+              <div class="font-bold text-slate-800 mt-1">Route & Delivery Optimizer Agent</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">คำนวณ Route ประหยัดสุด + จัดคิวรถ → ส่ง Brief คนขับผ่าน LINE OA → Track สถานะ Real-time → แจ้ง Customer อัตโนมัติเมื่อ Delay</p>
+        </div>
+        <div class="card-body">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tools ที่ Agent ใช้</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Maps API</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">TMS System</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">LINE OA API</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">GPS Tracking</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs text-green-600 font-semibold">ผลลัพธ์: ลดต้นทุน Logistics 15%, เพิ่ม On-time 95%+</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC5: Daily Sales Intelligence -->
+      <div class="usecase-card">
+        <div class="card-top">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#5b21b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div>
+              <span class="badge-blue text-xs px-2 py-0.5 rounded-full font-semibold">Sales</span>
+              <div class="font-bold text-slate-800 mt-1">Daily Sales Intelligence Agent</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">ทุกเช้าดึงข้อมูล Sell-out เมื่อวาน → เปรียบ Target → จำแนก Outlier → Draft Morning Brief พร้อม Action Recommendation ส่ง Sales Director ทาง LINE ก่อน 7 โมง</p>
+        </div>
+        <div class="card-body">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tools ที่ Agent ใช้</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Sales DB</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Report Generator</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">LINE Notify</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Scheduler</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs text-green-600 font-semibold">ผลลัพธ์: ประหยัดเวลา Analyst 2-3 ชม./วัน, Decision เร็วขึ้น</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UC6: Pricing Intelligence -->
+      <div class="usecase-card">
+        <div class="card-top">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#9d174d" stroke-width="1.6" fill="rgba(236,72,153,.08)"/><path d="M12 7v2M12 15v2" stroke="#9d174d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M9 9.5c0-1.38 1.12-2.5 3-2.5 1.5 0 3 .9 3 2.5 0 2-3 2.5-3 4.5" stroke="#9d174d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="17.5" r="0.8" stroke="none" stroke-width="1.6" fill="#9d174d"/></svg></div>
+            <div>
+              <span class="badge-green text-xs px-2 py-0.5 rounded-full font-semibold">Revenue</span>
+              <div class="font-bold text-slate-800 mt-1">Dynamic Pricing Agent</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">ติดตาม Competitor Price + ต้นทุน Raw Material + Demand Signal → เสนอ Pricing Adjustment → ส่ง Proposal ให้ Pricing Team อนุมัติ → Update ราคาใน System</p>
+        </div>
+        <div class="card-body">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tools ที่ Agent ใช้</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Web Scraper</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Cost DB</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">Pricing Engine</span>
+            <span class="badge-gray text-xs px-2 py-1 rounded-lg">ERP API</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="text-xs text-green-600 font-semibold">ผลลัพธ์: Margin เพิ่ม 2–5%, ตอบสนอง Market เร็วขึ้น 10x</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MULTI-AGENT FLOW -->
+    <div class="mt-12 bg-white rounded-2xl p-8 card-shadow">
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold text-white" style="background:#1a3a6e;">Multi-Agent System — ตัวอย่าง New Product Launch</span>
+      </div>
+
+      <p class="text-center text-xs text-slate-400 mb-8">เมื่อ Agent หลายตัวทำงานร่วมกัน — ซับซ้อนแค่ไหนก็จัดการได้</p>
+
+      <div class="flex flex-col md:flex-row items-center gap-3">
+
+        <div class="flex-1 text-center p-4 rounded-xl" style="background:#f0f9ff;border:1px solid #bae6fd;">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2" style="background:#e0f7fa;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#0369a1" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="5" stroke="#0369a1" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="1.5" stroke="#0369a1" stroke-width="1.6" fill="#0369a1"/></svg></div>
+          <div class="text-xs font-bold text-sky-700">Orchestrator Agent</div>
+          <div class="text-xs text-slate-500 mt-1">รับ Goal: "Launch SKU-X ใน Q3"<br>แบ่งงานให้ Sub-agents</div>
+        </div>
+
+        <div class="text-slate-300 font-bold text-xl hide-mobile">→</div>
+
+        <div class="flex flex-col gap-2 flex-1">
+          <div class="p-3 rounded-lg text-xs" style="background:#fef3c7;border:1px solid #fde68a;">
+            <span class="font-bold text-yellow-700 inline-flex items-center gap-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 6l10-4 10 4v12L12 22 2 18z" stroke="#0a6d84" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(13,159,190,.08)"/><path d="M12 6v16M2 6l10 6 10-6" stroke="#0a6d84" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Inventory Agent</span>
+            <span class="text-slate-500"> — จองวัตถุดิบ, เตรียม Safety Stock</span>
+          </div>
+          <div class="p-3 rounded-lg text-xs" style="background:#dcfce7;border:1px solid #bbf7d0;">
+            <span class="font-bold text-green-700 inline-flex items-center gap-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11l19-9-9 19-2-8-8-2z" stroke="#c2440a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(242,100,25,.1)"/></svg>Marketing Agent</span>
+            <span class="text-slate-500"> — สร้าง Brief, ส่งให้ Agency</span>
+          </div>
+          <div class="p-3 rounded-lg text-xs" style="background:#ede9fe;border:1px solid #ddd6fe;">
+            <span class="font-bold text-purple-700 inline-flex items-center gap-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#9d174d" stroke-width="1.6" fill="rgba(236,72,153,.08)"/><path d="M12 7v2M12 15v2" stroke="#9d174d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M9 9.5c0-1.38 1.12-2.5 3-2.5 1.5 0 3 .9 3 2.5 0 2-3 2.5-3 4.5" stroke="#9d174d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="17.5" r="0.8" stroke="none" stroke-width="1.6" fill="#9d174d"/></svg>Pricing Agent</span>
+            <span class="text-slate-500"> — วิเคราะห์และเสนอราคา</span>
+          </div>
+          <div class="p-3 rounded-lg text-xs" style="background:#fce7f3;border:1px solid #fbcfe8;">
+            <span class="font-bold text-pink-700 inline-flex items-center gap-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="3" width="15" height="13" rx="2" stroke="#1a40b0" stroke-width="1.6" fill="rgba(26,64,176,.08)"/><path d="M16 8h6l3 5v3h-9V8z" stroke="#1a40b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(26,64,176,.06)"/><circle cx="5.5" cy="18.5" r="2.5" stroke="#1a40b0" stroke-width="1.6" fill="rgba(26,64,176,.15)"/><circle cx="18.5" cy="18.5" r="2.5" stroke="#1a40b0" stroke-width="1.6" fill="rgba(26,64,176,.15)"/></svg>Distribution Agent</span>
+            <span class="text-slate-500"> — วาง Route, แจ้ง DC ทุกสาขา</span>
+          </div>
+        </div>
+
+        <div class="text-slate-300 font-bold text-xl hide-mobile">→</div>
+
+        <div class="flex-1 text-center p-4 rounded-xl" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2" style="background:#f0fdf8;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#0b7353" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="text-xs font-bold text-green-700">Summary Report</div>
+          <div class="text-xs text-slate-500 mt-1">รายงานรวมทุก Track<br>ส่งให้ Management</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5: WHY NOW?
+============================================================ -->
+<section id="section-why" class="py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-2">ส่วนที่ 5 — ทำไมต้องทำตอนนี้</div>
+      <h2 class="text-3xl font-black" style="color:#0f172a;">ทำไมธุรกิจ FMCG ต้องมี AI Agent?</h2>
+      <p class="text-slate-500 mt-2 text-sm max-w-xl mx-auto">3 เหตุผลที่ผู้นำตลาด FMCG ระดับโลกเริ่มลงทุน Agentic AI ในปี 2024–2025</p>
+    </div>
+
+    <!-- 3 WHY CARDS -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+      <div class="why-card">
+        <div class="mb-3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#f26419" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(242,100,25,.1)"/></svg></div>
+        <div class="font-bold text-white text-lg mb-2">ความเร็วกลายเป็น Advantage</div>
+        <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.75);">ตลาด FMCG เปลี่ยนเร็ว — คู่แข่งที่ตอบสนอง Market เร็วกว่า 2–3 วัน ได้ Shelf Share ที่คุณเสียไป Agent ที่ทำงาน 24/7 คือการตอบสนองที่เร็วที่สุดที่เป็นไปได้</p>
+      </div>
+
+      <div class="why-card">
+        <div class="mb-3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 18l-9.5-9.5-5 5L1 6" stroke="#f26419" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M17 18h6v-6" stroke="#f26419" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <div class="font-bold text-white text-lg mb-2">ต้นทุน Operations พุ่งสูง</div>
+        <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.75);">ต้นทุนแรงงาน, โลจิสติกส์, วัตถุดิบ — ทุกอย่างแพงขึ้น แต่ Margin ยังอยู่เดิม AI Agent ช่วยลด Manual Work 40–70% โดยไม่ลด Output</p>
+      </div>
+
+      <div class="why-card">
+        <div class="mb-3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 21h8M12 17v4" stroke="#f26419" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M7 4H4v4c0 3.3 3.6 6 8 6s8-2.7 8-6V4h-3" stroke="#f26419" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(251,191,36,.1)"/><rect x="7" y="2" width="10" height="4" rx="1" stroke="#f26419" stroke-width="1.6" fill="rgba(251,191,36,.15)"/></svg></div>
+        <div class="font-bold text-white text-lg mb-2">คู่แข่งเริ่มแล้ว</div>
+        <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.75);">Unilever, Nestlé, ThaiBev มีโปรแกรม AI ใหญ่แล้ว — SME ที่ไม่เริ่มตอนนี้จะยิ่งตามยากขึ้นทุกปี Technology Gap กว้างขึ้นเรื่อยๆ</p>
+      </div>
+
+    </div>
+
+    <!-- PAIN POINTS vs AGENT SOLUTION -->
+    <div class="bg-white rounded-2xl p-8 card-shadow mb-8">
+      <h3 class="font-bold text-slate-800 mb-6 text-lg text-center">Pain Points ที่ FMCG เจออยู่ → Agent แก้ได้อย่างไร</h3>
+
+      <div class="space-y-4">
+
+        <div class="flex items-start gap-4 p-4 rounded-xl" style="background:#fef2f2;">
+          <div class="flex-shrink-0 mt-0.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#dc2626" stroke-width="1.6" fill="rgba(251,191,36,.06)"/><path d="M12 8v4M12 16v.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="flex-1">
+            <div class="font-semibold text-red-700 text-sm mb-1">Pain: Sales Report ทำทุกเช้า ใช้เวลา 2-3 ชม.</div>
+            <div class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span class="text-xs text-green-700 font-medium">Agent ดึงข้อมูล → สรุป → ส่ง LINE Director ก่อน 7 โมงทุกวัน โดยอัตโนมัติ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-xl" style="background:#fef2f2;">
+          <div class="flex-shrink-0 mt-0.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#dc2626" stroke-width="1.6" fill="rgba(251,191,36,.06)"/><path d="M12 8v4M12 16v.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="flex-1">
+            <div class="font-semibold text-red-700 text-sm mb-1">Pain: Stockout เกิดขึ้นบ่อย เพราะ Planner ตรวจไม่ทัน</div>
+            <div class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span class="text-xs text-green-700 font-medium">Agent Monitor 24/7 → Trigger Replenishment อัตโนมัติเมื่อสต็อกต่ำกว่า Threshold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-xl" style="background:#fef2f2;">
+          <div class="flex-shrink-0 mt-0.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#dc2626" stroke-width="1.6" fill="rgba(251,191,36,.06)"/><path d="M12 8v4M12 16v.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="flex-1">
+            <div class="font-semibold text-red-700 text-sm mb-1">Pain: Complaint ตกหล่น ทีม QA ไม่รู้จนลูกค้า Escalate</div>
+            <div class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span class="text-xs text-green-700 font-medium">Agent รับ Complaint → จำแนก → ดึง Batch Data → Draft CAPA → แจ้ง QA Manager ใน 5 นาที</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-xl" style="background:#fef2f2;">
+          <div class="flex-shrink-0 mt-0.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="#dc2626" stroke-width="1.6" fill="rgba(251,191,36,.06)"/><path d="M12 8v4M12 16v.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="flex-1">
+            <div class="font-semibold text-red-700 text-sm mb-1">Pain: Promotion Planning กินเวลา 2 สัปดาห์ ข้อมูลไม่ครบ</div>
+            <div class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span class="text-xs text-green-700 font-medium">Agent รวม Sell-out + Competitor + Cost → เสนอแผน Promo ที่ ROI สูงสุดใน 30 นาที</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="highlight-navy rounded-2xl p-8">
+      <h3 class="font-bold text-slate-800 mb-6 text-lg">แนวทาง Adoption — เริ่มอย่างไรให้ได้ ROI เร็ว</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="step-circle" style="background:linear-gradient(135deg,#f97316,#f59e0b);color:white;font-size:0.9rem;">1</div>
+            <div class="font-bold text-slate-700">Phase 1: Quick Win (1-3 เดือน)</div>
+          </div>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li>• Daily Report Agent — ประหยัดเวลาทันที</li>
+            <li>• Inventory Alert Agent — ลด OOS เร็ว</li>
+            <li>• เลือก Use Case ที่มีข้อมูลพร้อม</li>
+          </ul>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="step-circle" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);color:white;font-size:0.9rem;">2</div>
+            <div class="font-bold text-slate-700">Phase 2: Scale Up (3-9 เดือน)</div>
+          </div>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li>• เชื่อมต่อ ERP, WMS, TMS จริงๆ</li>
+            <li>• Complaint & Quality Agent</li>
+            <li>• Promotion Optimizer Agent</li>
+          </ul>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="step-circle" style="background:linear-gradient(135deg,#10b981,#059669);color:white;font-size:0.9rem;">3</div>
+            <div class="font-bold text-slate-700">Phase 3: Enterprise AI (9+ เดือน)</div>
+          </div>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li>• Multi-Agent Orchestration</li>
+            <li>• Autonomous Decision Loop</li>
+            <li>• Cross-function Intelligence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6: MYTHS & TRUTHS
+============================================================ -->
+<section class="py-20 px-4" style="background:#f1f5f9;">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-2">ส่วนที่ 6 — ความเข้าใจผิด</div>
+      <h2 class="text-3xl font-black" style="color:#0f172a;">Myths vs Reality ของ AI Agent</h2>
+      <p class="text-slate-500 mt-2 text-sm">คำถามที่ถามบ่อยที่สุดเมื่อพูดถึง Agentic AI</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-start gap-3 mb-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M18 6L6 18M6 6l12 12" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <div class="font-bold text-red-600 text-sm">"AI Agent จะทำงานแทนคนหมด — คนตกงาน"</div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M20 6L9 17l-5-5" stroke="#0b7353" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="text-sm text-slate-600 leading-relaxed">Agent จัดการ Routine Tasks — คนหันมาโฟกัส Strategic Work ที่ AI ทำไม่ได้ เช่น Relationship, Creativity, Judgment ที่ซับซ้อน ในทางปฏิบัติ คนยังต้องอยู่ในทุก Human-in-the-Loop checkpoint</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-start gap-3 mb-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M18 6L6 18M6 6l12 12" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <div class="font-bold text-red-600 text-sm">"ต้องเปลี่ยนระบบทั้งหมด — Investment สูงมาก"</div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M20 6L9 17l-5-5" stroke="#0b7353" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="text-sm text-slate-600 leading-relaxed">Agent ทำงานผ่าน API — ไม่ต้องรื้อระบบเดิม ต่อกับ ERP, Excel, Email ที่มีอยู่ได้เลย เริ่มจาก Use Case เล็กที่มี Data พร้อม ROI เห็นชัดใน 90 วัน</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-start gap-3 mb-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M18 6L6 18M6 6l12 12" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <div class="font-bold text-red-600 text-sm">"AI Agent ตัดสินใจเองทั้งหมด — ไม่มีการควบคุม"</div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M20 6L9 17l-5-5" stroke="#0b7353" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="text-sm text-slate-600 leading-relaxed">ออกแบบได้ว่าอะไร Automatic อะไรต้องรอ Approve คนยังเป็น Decision Maker — Agent เป็นแค่ Executor ที่เร็ว ทุก Action มี Audit Trail ให้ตรวจสอบย้อนหลัง</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-start gap-3 mb-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M18 6L6 18M6 6l12 12" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <div class="font-bold text-red-600 text-sm">"ยังไม่พร้อม — Data ไม่ดีพอ"</div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-xl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin:0 2px"><path d="M20 6L9 17l-5-5" stroke="#0b7353" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="text-sm text-slate-600 leading-relaxed">เริ่มจากข้อมูลที่มีได้เลย — Agent ช่วย Clean และ Structure ข้อมูลด้วย Use Case แรกไม่ต้องการ Data Perfect แค่ Data เพียงพอสำหรับ Task นั้น แล้วค่อยพัฒนา Data Maturity ควบคู่กัน</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CLOSING CTA
+============================================================ -->
+<section class="py-20 px-4 footer-bg">
+  <div class="max-w-4xl mx-auto text-center">
+
+    <div class="flex justify-center mb-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c0 0 6 3 6 10l-6 10-6-10c0-7 6-10 6-10z" stroke="#f26419" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(242,100,25,.1)"/><path d="M8 14l-3 5M16 14l3 5" stroke="#f26419" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="10" r="2" stroke="#f26419" stroke-width="1.6" fill="rgba(242,100,25,.2)"/></svg></div>
+    <h2 class="text-3xl font-black text-white mb-4">พร้อมเริ่มต้นสร้าง AI Agent<br>สำหรับธุรกิจของคุณ?</h2>
+    <p class="mb-8 max-w-xl mx-auto text-sm leading-relaxed" style="color:rgba(255,255,255,0.65);">
+      ทีมเราพร้อม Workshop เพื่อระบุ Use Case ที่เหมาะสม วิเคราะห์ ROI และออกแบบ Architecture ที่เชื่อมต่อกับระบบที่คุณมีอยู่
+    </p>
+
+    <!-- SUMMARY STATS -->
+    <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mb-10">
+      <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);">
+        <div class="text-2xl font-black text-orange-400">90 วัน</div>
+        <div class="text-xs mt-1 text-slate-400">เห็น ROI จริงจาก Phase 1</div>
+      </div>
+      <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);">
+        <div class="text-2xl font-black text-sky-400">40-70%</div>
+        <div class="text-xs mt-1 text-slate-400">ลด Manual Work ได้ทันที</div>
+      </div>
+      <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);">
+        <div class="text-2xl font-black text-green-400">24/7</div>
+        <div class="text-xs mt-1 text-slate-400">Agent ทำงานไม่มีวันหยุด</div>
+      </div>
+    </div>
+
+    <div class="text-xs text-slate-500 mt-10">
+      TH8 Decision Intelligence — Enterprise AI for FMCG & Beverage<br>
+      <span style="color:rgba(255,255,255,0.3);">Powered by Agentic AI Architecture</span>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) el.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
